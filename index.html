@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chúc mừng 20/10 - Đăng nhập</title>
+  <style>
+    :root{
+      --bg1:#ff7aa2; --bg2:#ffc0cb; --card:#ffffffee; --txt:#3a2a2a;
+      --accent:#ff2e63; --accent2:#ff9f1c; --accent3:#2ec4b6; --accent4:#845ec2;
+      --success:#10b981; --error:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--txt);
+      background: radial-gradient(1200px 800px at 70% -20%, #ffffff40, transparent),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .card{
+      width:min(400px, 90vw);
+      padding:32px 28px;
+      border-radius:18px;
+      background:var(--card);
+      box-shadow:0 10px 30px rgba(0,0,0,.12), inset 0 0 0 1px #ffffffcc;
+      backdrop-filter: blur(6px);
+      text-align:center;
+      position:relative;
+    }
+    .title{
+      margin:0 0 8px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height:1.15;
+      font-weight:800;
+      letter-spacing:.3px;
+      color:#b3003c;
+      background: linear-gradient(90deg,#b3003c,#ff4d6d,#ff9a76,#b3003c);
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine{0%{background-position:0%}100%{background-position:200%}}
+    .subtitle{
+      margin:0 0 24px;
+      font-size: clamp(14px, 2.2vw, 16px);
+      opacity:.85;
+      color:#666;
+    }
+    .form-group{
+      margin-bottom:20px; text-align:left;
+    }
+    label{
+      display:block; margin-bottom:6px; font-weight:600; color:#555;
+    }
+    input{
+      width:100%; padding:12px 16px; border:2px solid #e5e7eb;
+      border-radius:10px; font-size:16px; transition:border-color .2s ease;
+      background:#fff;
+    }
+    input:focus{
+      outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,46,99,.1);
+    }
+    .btn{
+      width:100%; padding:12px 20px; border:0; border-radius:10px;
+      font-size:16px; font-weight:700; cursor:pointer;
+      background:var(--accent); color:#fff;
+      box-shadow:0 6px 18px rgba(255,46,99,.35);
+      transition: transform .1s ease, filter .2s ease;
+    }
+    .btn:hover{filter:brightness(1.05)}
+    .btn:active{transform: translateY(1px) scale(.99)}
+    .btn:disabled{opacity:.6; cursor:not-allowed}
+    .error{
+      margin-top:8px; padding:8px 12px; background:#fef2f2;
+      border:1px solid #fecaca; border-radius:6px; color:#dc2626;
+      font-size:14px; display:none;
+    }
+    .heart{
+      position:absolute; right:16px; top:16px; width:26px; height:26px;
+      transform: rotate(45deg); animation: beat 1.2s ease-in-out infinite;
+    }
+    .heart:before,.heart:after{
+      content:""; position:absolute; width:26px; height:26px; background:#ff2e63; border-radius:50%;
+    }
+    .heart:before{left:-13px}
+    .heart:after{top:-13px}
+    @keyframes beat{0%,100%{transform:rotate(45deg) scale(1)} 50%{transform:rotate(45deg) scale(1.12)}}
+    
+    .loading{
+      display:inline-block; width:20px; height:20px; border:2px solid #ffffff40;
+      border-radius:50%; border-top-color:#fff; animation:spin 1s ease-in-out infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Hidden congrats page */
+    .congrats-page{
+      display:none; position:fixed; inset:0; z-index:1000;
+      background: radial-gradient(1200px 800px at 70% -20%, #ffffff40, transparent),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+    .congrats-card{
+      width:min(720px, 92vw); padding:28px 28px 24px; margin:auto;
+      border-radius:18px; background:var(--card);
+      box-shadow:0 10px 30px rgba(0,0,0,.12), inset 0 0 0 1px #ffffffcc;
+      backdrop-filter: blur(6px); text-align:center; position:relative;
+      transform: translateY(-50%); top:50%;
+    }
+    .congrats-title{
+      margin:0 0 8px; font-size: clamp(26px, 4vw, 40px); line-height:1.15;
+      font-weight:800; letter-spacing:.3px; color:#b3003c;
+      background: linear-gradient(90deg,#b3003c,#ff4d6d,#ff9a76,#b3003c);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation: shine 6s linear infinite;
+    }
+    .congrats-message{
+      margin:12px auto 18px; min-height: 60px; font-size: clamp(18px, 2.6vw, 22px);
+      font-weight:600; color:#5a3a3a; white-space:pre-wrap;
+    }
+    .congrats-btns{
+      display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:6px;
+    }
+    .btn-alt{background:#845ec2; box-shadow:0 6px 18px rgba(132,94,194,.35)}
+
+    /* Confetti */
+    .confetti{pointer-events:none; position:fixed; inset:0; overflow:hidden}
+    .confetti span{
+      position:absolute; top:-12px; width:8px; height:12px; opacity:.95;
+      transform: translate3d(0,-100px,0) rotate(0deg); border-radius:2px;
+      animation: fall var(--dur) linear var(--delay) forwards, spin calc(var(--dur) * .6) ease-in-out var(--delay) infinite alternate;
+    }
+    @keyframes fall{to{transform: translate3d(0,110vh,0) rotate(360deg)}}
+    @keyframes spin{to{transform: translate3d(0,110vh,0) rotate(-360deg)}}
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="card" id="loginCard">
+    <div class="heart" aria-hidden="true"></div>
+    <h1 class="title">Chúc mừng 20/10!</h1>
+    <p class="subtitle">Nhập mật khẩu để xem lời chúc đặc biệt 💐</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="password">Mật khẩu:</label>
+        <input type="password" id="password" placeholder="Nhập mật khẩu..." required>
+        <div class="error" id="errorMsg">Mật khẩu không đúng. Vui lòng thử lại!</div>
+      </div>
+      <button type="submit" class="btn" id="loginBtn">
+        <span id="btnText">Đăng nhập</span>
+        <span id="btnLoading" class="loading" style="display:none"></span>
+      </button>
+    </form>
+
+    <div style="margin-top:20px; font-size:12px; opacity:.6">
+      <p>💡 Gợi ý: Mật khẩu là ngày tháng đặc biệt hôm nay</p>
+    </div>
+  </div>
+
+  <!-- Congrats Page (Hidden initially) -->
+  <div class="congrats-page" id="congratsPage">
+    <div class="confetti" aria-hidden="true" id="confetti"></div>
+    
+    <div class="congrats-card">
+      <div class="heart" aria-hidden="true"></div>
+      <h1 class="congrats-title">🎉 Chúc mừng! 🎉</h1>
+      <p style="margin:0 0 16px; font-size: clamp(16px, 2.2vw, 18px); opacity:.85;">
+        Bạn đã mở khóa thành công lời chúc đặc biệt!
+      </p>
+
+      <div id="congratsMessage" class="congrats-message"></div>
+
+      <div class="congrats-btns">
+        <button class="btn" id="btnConfetti">Bắn pháo giấy 🎉</button>
+        <button class="btn btn-alt" id="btnPersonal">Cá nhân hoá lời chúc ✍️</button>
+        <button class="btn" style="background:#6b7280" onclick="location.reload()">Quay lại 🔄</button>
+      </div>
+
+      <footer style="margin-top:10px; font-size:12px; opacity:.6">
+        Chúc bạn và những người phụ nữ quanh bạn luôn hạnh phúc, rạng rỡ và thành công.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Mật khẩu (bạn có thể thay đổi)
+    const PASSWORD = "2010";
+    
+    // Danh sách lời chúc đặc biệt dài và ý nghĩa
+    const specialMessages = [
+      `🌟 Chúc mừng Ngày Phụ nữ Việt Nam 20/10! 🌟
+
+Hôm nay là ngày đặc biệt để tôn vinh những người phụ nữ tuyệt vời trong cuộc đời chúng ta. Em - với tất cả sự dịu dàng, mạnh mẽ và kiên cường - đã làm cho thế giới này trở nên tươi đẹp hơn.
+
+Chúc em luôn:
+✨ Xinh đẹp từ trong tâm hồn ra ngoài vẻ ngoài
+✨ Tự tin tỏa sáng trong mọi hoàn cảnh
+✨ Hạnh phúc với những điều nhỏ bé nhất
+✨ Thành công trên mọi con đường em chọn
+✨ Được yêu thương và trân trọng như em xứng đáng
+
+Hãy luôn nhớ rằng em là một món quà quý giá của cuộc sống! 💖`,
+
+      `🌸 Những lời chúc chân thành nhất gửi đến em nhân ngày 20/10! 🌸
+
+Người phụ nữ hiện đại không chỉ xinh đẹp bên ngoài mà còn có trí tuệ sắc sảo, tấm lòng nhân hậu và ý chí kiên cường. Em chính là hiện thân của điều đó!
+
+Mong em luôn:
+🌺 Mạnh khỏe để theo đuổi mọi ước mơ
+🌺 Bình an trong tâm hồn và cuộc sống
+🌺 Rực rỡ như ánh mặt trời mỗi sớm mai
+🌺 Thành công trong sự nghiệp và tình yêu
+🌺 Hạnh phúc với gia đình và bạn bè
+🌺 Tự do làm những điều mình yêu thích
+
+Những ước mơ của em sẽ nở hoa như mùa xuân, những nỗ lực của em sẽ được đền đáp xứng đáng. Hãy luôn tin tưởng vào bản thân và tiếp tục tỏa sáng! ✨`,
+
+      `💝 Gửi tặng em những lời chúc tốt đẹp nhất nhân dịp 20/10! 💝
+
+Người phụ nữ Việt Nam từ xưa đến nay luôn được biết đến với sự dịu dàng, đảm đang và mạnh mẽ. Em - với tất cả những phẩm chất tuyệt vời đó - đã và đang làm rạng danh truyền thống ấy.
+
+Chúc em một ngày 20/10 thật ý nghĩa với:
+🎀 Những nụ cười rạng rỡ nhất
+🎀 Những khoảnh khắc hạnh phúc nhất
+🎀 Những lời yêu thương chân thành nhất
+🎀 Những món quà bất ngờ nhất
+🎀 Những ước mơ được chắp cánh bay xa
+
+Dù cuộc sống có khó khăn đến đâu, hãy luôn nhớ rằng em có sức mạnh để vượt qua mọi thử thách. Em xứng đáng với tất cả những điều tốt đẹp nhất trên đời này! 🌈`,
+
+      `✨ Chúc mừng người phụ nữ tuyệt vời nhất! ✨
+
+Trong vũ trụ bao la này, Em chính là một ngôi sao sáng nhất, một đóa hoa đẹp nhất, một tác phẩm nghệ thuật hoàn hảo nhất mà tạo hóa đã ban tặng cho nhân loại.
+
+Nhân ngày 20/10, chúc em:
+🌹 Luôn giữ được nét đẹp tự nhiên và sự quyến rũ riêng biệt
+🌹 Có đủ sức mạnh để vượt qua mọi sóng gió cuộc đời
+🌹 Tìm thấy niềm vui trong những điều giản dị nhất
+🌹 Được bao quanh bởi tình yêu thương của gia đình và bạn bè
+🌹 Thành công trong mọi lĩnh vực mà em theo đuổi
+🌹 Có được sự bình yên trong tâm hồn và hạnh phúc trong cuộc sống
+
+Hãy luôn tự hào về bản thân, vì em chính là món quà quý giá nhất mà cuộc sống ban tặng! 💎
+
+Chúc em một ngày 20/10 thật tuyệt vời và ý nghĩa! 🎊`
+    ];
+
+    const loginForm = document.getElementById("loginForm");
+    const passwordInput = document.getElementById("password");
+    const errorMsg = document.getElementById("errorMsg");
+    const loginBtn = document.getElementById("loginBtn");
+    const btnText = document.getElementById("btnText");
+    const btnLoading = document.getElementById("btnLoading");
+    const loginCard = document.getElementById("loginCard");
+    const congratsPage = document.getElementById("congratsPage");
+    const congratsMessage = document.getElementById("congratsMessage");
+    const confettiRoot = document.getElementById("confetti");
+
+    // Xử lý đăng nhập
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const enteredPassword = passwordInput.value.trim();
+      
+      // Hiển thị loading
+      loginBtn.disabled = true;
+      btnText.style.display = "none";
+      btnLoading.style.display = "inline-block";
+      errorMsg.style.display = "none";
+      
+      // Giả lập delay để tạo cảm giác loading
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      if (enteredPassword === PASSWORD) {
+        // Đăng nhập thành công
+        showCongratsPage();
+      } else {
+        // Đăng nhập thất bại
+        errorMsg.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+      
+      // Ẩn loading
+      loginBtn.disabled = false;
+      btnText.style.display = "inline";
+      btnLoading.style.display = "none";
+    });
+
+    // Hiển thị trang chúc mừng
+    async function showCongratsPage() {
+      loginCard.style.display = "none";
+      congratsPage.style.display = "flex";
+      
+      // Gõ chữ kiểu typewriter
+      const randomMessage = specialMessages[Math.floor(Math.random() * specialMessages.length)];
+      await typeText(randomMessage, 15);
+      
+      // Bắn pháo giấy
+      setTimeout(() => launchConfetti(150), 500);
+    }
+
+    // Gõ chữ kiểu typewriter
+    async function typeText(text, speed = 22) {
+      congratsMessage.textContent = "";
+      for (let i = 0; i <= text.length; i++) {
+        congratsMessage.textContent = text.slice(0, i);
+        await new Promise(r => setTimeout(r, speed));
+      }
+    }
+
+    function randomChoice(arr) { return arr[Math.floor(Math.random() * arr.length)] }
+
+    // Tạo confetti
+    function launchConfetti(count = 140) {
+      const colors = ["var(--accent)", "var(--accent2)", "var(--accent3)", "var(--accent4)", "#ff577f", "#ffd166"];
+      const spans = [];
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("span");
+        const left = Math.random() * 100;
+        const size = 6 + Math.random() * 10;
+        const delay = (Math.random() * 0.8).toFixed(2) + "s";
+        const dur = (2.5 + Math.random() * 2.5).toFixed(2) + "s";
+        s.style.left = left + "vw";
+        s.style.background = randomChoice(colors);
+        s.style.width = (size * 0.6) + "px";
+        s.style.height = size + "px";
+        s.style.setProperty("--delay", delay);
+        s.style.setProperty("--dur", dur);
+        spans.push(s);
+      }
+      spans.forEach(s => confettiRoot.appendChild(s));
+      
+      // Dọn dẹp sau khi rơi xong
+      setTimeout(() => {
+        spans.forEach(s => s.remove());
+      }, 6000);
+    }
+
+    // Nút bắn pháo giấy
+    document.getElementById("btnConfetti").addEventListener("click", () => launchConfetti(160));
+
+    // Nút cá nhân hoá
+    document.getElementById("btnPersonal").addEventListener("click", async () => {
+      const name = prompt("Nhập tên người nhận (ví dụ: Mẹ, Chị Lan, Em, ...):");
+      if (name !== null && name.trim()) {
+        const custom = `Gửi ${name.trim()} yêu quý, chúc ${name.toLowerCase()} luôn mạnh khoẻ, an yên, rực rỡ và hạnh phúc. 20/10 thật tuyệt nhé! 💖`;
+        await typeText(custom);
+        launchConfetti(180);
+      }
+    });
+
+    // Focus vào input khi trang load
+    passwordInput.focus();
+  </script>
+</body>
+</html>
